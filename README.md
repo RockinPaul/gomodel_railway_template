@@ -2,7 +2,7 @@
 
 A one-click [Railway](https://railway.com) template for [GoModel](https://github.com/ENTERPILOT/GoModel), the open-source AI gateway (OpenAI- and Anthropic-compatible, 20+ providers, admin dashboard, usage and cost tracking, budgets, managed keys, MCP gateway).
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/TEMPLATE-CODE)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gomodel-ai-gateway)
 
 ## What it deploys
 
