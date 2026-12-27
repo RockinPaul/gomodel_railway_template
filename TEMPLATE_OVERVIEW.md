@@ -6,7 +6,7 @@
 
 GoModel is a single static binary. On Railway it runs as one service behind a public HTTPS domain:
 
-- **Auth from the first second.** The template generates `GOMODEL_MASTER_KEY` (48 characters). Model routes (`/v1/*`), provider passthrough routes, the admin API and `/mcp` answer 401 without it or a managed key. Only `/health`, `/health/ready`, `/version` and the dashboard's static sign-in shell are public. Do not delete the variable: with no master key, GoModel runs without authentication.
+- **Auth from the first second.** The template generates `GOMODEL_MASTER_KEY` (48 characters). Model routes (`/v1/*`), provider passthrough routes, the admin API and `/mcp` answer 401 without it or a managed key. Only `/health`, `/health/ready`, `/version` and the dashboard's static sign-in shell are public; `/` and `/admin` redirect to it. Do not delete the variable: with no master key, GoModel runs without authentication.
 - **Providers are added in the dashboard**, so the deploy asks for nothing. Open `https://YOUR-DOMAIN/admin/dashboard`, sign in with the master key, and add provider credentials there. They are stored encrypted at rest with a generated `GOMODEL_ENCRYPTION_KEY`. You can also set provider variables such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` on the service instead.
 - **Persistent state.** The SQLite database (request logs, usage, managed keys, budgets, dashboard-managed providers) and captured media live on a 1 GB volume at `/app/data`, so they survive redeploys.
 
