@@ -41,7 +41,7 @@ curl https://YOUR-DOMAIN/v1/chat/completions \
 
 ### Implementation Details
 
-- **Service `gomodel`**: built from the template repo's `Dockerfile`, which is `FROM enterpilot/gomodel:0.2.9` plus three settings. It listens on port 8080 (IPv4 and IPv6). Healthcheck `/health/ready`. Restart policy: always.
+- **Service `gomodel`**: built from the template repo's `Dockerfile`, which is `FROM enterpilot/gomodel:0.2.15` plus three settings. It listens on port 8080 (IPv4 and IPv6). Healthcheck `/health/ready`. Restart policy: always.
 - **Root user:** the image is distroless (no shell) and normally runs as uid 65532, but Railway volumes are root-owned. The wrapper runs the binary as root so it can write the volume.
 - **Volume:** `/app/data`, 1 GB. It holds `gomodel.db` (SQLite) and `media/`. Grow it from the service's volume settings if you log large bodies. Volumes can grow but never shrink.
 - **Variables:**

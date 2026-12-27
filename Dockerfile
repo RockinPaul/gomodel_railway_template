@@ -1,7 +1,7 @@
 # GoModel on Railway: the official image, run as root so it can write the
 # root-owned Railway volume mounted at /app/data. The image is distroless
 # (no shell), so there is no entrypoint to chown the mount and drop privileges.
-FROM enterpilot/gomodel:0.2.9
+FROM enterpilot/gomodel:0.2.15
 
 USER 0:0
 

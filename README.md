@@ -8,7 +8,7 @@ A one-click [Railway](https://railway.com) template for [GoModel](https://github
 
 | Service | Runs | Source |
 |---|---|---|
-| `gomodel` | GoModel 0.2.9, port 8080, SQLite on a volume | this repo's `Dockerfile` (`FROM enterpilot/gomodel:0.2.9`) |
+| `gomodel` | GoModel 0.2.15, port 8080, SQLite on a volume | this repo's `Dockerfile` (`FROM enterpilot/gomodel:0.2.15`) |
 
 Volume: `/app/data`, 1 GB (`gomodel.db`, `media/`). Healthcheck: `/health/ready`. Restart policy: always.
 
@@ -33,7 +33,7 @@ curl https://YOUR-DOMAIN/v1/models -H "Authorization: Bearer YOUR-KEY"
 | `GOMODEL_MASTER_KEY` | `${{secret(48)}}` | Admin credential. Requests without it (or a managed key) get 401 on `/v1/*`, `/p/*`, `/admin/*` APIs and `/mcp`; only `/health`, `/health/ready`, `/version` and the dashboard's static shell are public. **Never delete this variable:** with no master key configured, GoModel runs with authentication off. |
 | `GOMODEL_ENCRYPTION_KEY` | `${{secret(48)}}` | Encrypts dashboard-saved provider credentials. Never change it after saving credentials. |
 
-Set in the image (`Dockerfile`): `SQLITE_PATH=/app/data/gomodel.db`, `MEDIA_STORAGE_PATH=/app/data/media`, `PID_FILE=/tmp/gomodel.pid`. Everything else is an upstream default; any setting from GoModel's [`.env.template`](https://github.com/ENTERPILOT/GoModel/blob/v0.2.9/.env.template) can be added as a service variable (for example `OPENAI_API_KEY` or `LOGGING_LOG_BODIES=false`). To expose Prometheus metrics, set `METRICS_ENABLED=true` **and** `METRICS_REQUIRE_AUTH=true`, and give the scraper a key; with the first alone, `/metrics` is public.
+Set in the image (`Dockerfile`): `SQLITE_PATH=/app/data/gomodel.db`, `MEDIA_STORAGE_PATH=/app/data/media`, `PID_FILE=/tmp/gomodel.pid`. Everything else is an upstream default; any setting from GoModel's [`.env.template`](https://github.com/ENTERPILOT/GoModel/blob/v0.2.15/.env.template) can be added as a service variable (for example `OPENAI_API_KEY` or `LOGGING_LOG_BODIES=false`). To expose Prometheus metrics, set `METRICS_ENABLED=true` **and** `METRICS_REQUIRE_AUTH=true`, and give the scraper a key; with the first alone, `/metrics` is public.
 
 ## How it fits together
 
