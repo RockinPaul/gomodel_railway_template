@@ -1,12 +1,12 @@
 # Deploy and Host GoModel on Railway
 
-[GoModel](https://github.com/ENTERPILOT/GoModel) is a fast, open-source AI gateway written in Go: one OpenAI- and Anthropic-compatible endpoint in front of OpenAI, Anthropic, Gemini, OpenRouter, Groq, xAI, DeepSeek, Ollama and 20+ other providers, with an admin dashboard for usage, costs, request logs, budgets, rate limits, managed API keys and an MCP gateway. It is a lightweight alternative to LiteLLM. This template deploys the official `enterpilot/gomodel:0.2.9` image as one service with a SQLite database on a persistent volume, and generates the master key that protects it. No inputs are needed.
+[GoModel](https://github.com/ENTERPILOT/GoModel) is a fast, open-source AI gateway written in Go: one OpenAI- and Anthropic-compatible endpoint in front of OpenAI, Anthropic, Gemini, OpenRouter, Groq, xAI, DeepSeek, Ollama and 20+ other providers, with an admin dashboard for usage, costs, request logs, budgets, rate limits, managed API keys and an MCP gateway. It is a lightweight alternative to LiteLLM. This template deploys the official `enterpilot/gomodel:0.2.15` image as one service with a SQLite database on a persistent volume, and generates the master key that protects it. No inputs are needed.
 
 ## About Hosting GoModel
 
 GoModel is a single static binary. On Railway it runs as one service behind a public HTTPS domain:
 
-- **Auth from the first second.** The template generates `GOMODEL_MASTER_KEY` (48 characters). Model routes (`/v1/*`), provider passthrough routes, the admin API and `/mcp` answer 401 without it or a managed key. Only `/health`, `/health/ready`, `/version` and the dashboard's static sign-in shell are public. Do not delete the variable: with no master key, GoModel runs without authentication.
+- **Auth from the first second.** The template generates `GOMODEL_MASTER_KEY` (48 characters). Model routes (`/v1/*`), provider passthrough routes, the admin API and `/mcp` answer 401 without it or a managed key. Only `/health`, `/health/ready`, `/version` and the dashboard's static sign-in shell are public; `/` and `/admin` redirect to it. Do not delete the variable: with no master key, GoModel runs without authentication.
 - **Providers are added in the dashboard**, so the deploy asks for nothing. Open `https://YOUR-DOMAIN/admin/dashboard`, sign in with the master key, and add provider credentials there. They are stored encrypted at rest with a generated `GOMODEL_ENCRYPTION_KEY`. You can also set provider variables such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` on the service instead.
 - **Persistent state.** The SQLite database (request logs, usage, managed keys, budgets, dashboard-managed providers) and captured media live on a 1 GB volume at `/app/data`, so they survive redeploys.
 
@@ -41,7 +41,7 @@ curl https://YOUR-DOMAIN/v1/chat/completions \
 
 ### Implementation Details
 
-- **Service `gomodel`**: built from the template repo's `Dockerfile`, which is `FROM enterpilot/gomodel:0.2.9` plus three settings. It listens on port 8080 (IPv4 and IPv6). Healthcheck `/health/ready`. Restart policy: always.
+- **Service `gomodel`**: built from the template repo's `Dockerfile`, which is `FROM enterpilot/gomodel:0.2.15` plus three settings. It listens on port 8080 (IPv4 and IPv6). Healthcheck `/health/ready`. Restart policy: always.
 - **Root user:** the image is distroless (no shell) and normally runs as uid 65532, but Railway volumes are root-owned. The wrapper runs the binary as root so it can write the volume.
 - **Volume:** `/app/data`, 1 GB. It holds `gomodel.db` (SQLite) and `media/`. Grow it from the service's volume settings if you log large bodies. Volumes can grow but never shrink.
 - **Variables:**
