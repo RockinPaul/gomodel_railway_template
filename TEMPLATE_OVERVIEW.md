@@ -1,6 +1,6 @@
 # Deploy and Host GoModel on Railway
 
-[GoModel](https://github.com/ENTERPILOT/GoModel) is a fast, open-source AI gateway written in Go: one OpenAI- and Anthropic-compatible endpoint in front of OpenAI, Anthropic, Gemini, OpenRouter, Groq, xAI, DeepSeek, Ollama and 20+ other providers, with an admin dashboard for usage, costs, request logs, budgets, rate limits, managed API keys and an MCP gateway. It is a lightweight alternative to LiteLLM. This template deploys the official `enterpilot/gomodel:0.2.9` image as one service with a SQLite database on a persistent volume, and generates the master key that protects it. No inputs are needed.
+[GoModel](https://github.com/ENTERPILOT/GoModel) is a fast, open-source AI gateway written in Go: one OpenAI- and Anthropic-compatible endpoint in front of OpenAI, Anthropic, Gemini, OpenRouter, Groq, xAI, DeepSeek, Ollama and 20+ other providers, with an admin dashboard for usage, costs, request logs, budgets, rate limits, managed API keys and an MCP gateway. It is a lightweight alternative to LiteLLM. This template deploys the official `enterpilot/gomodel:0.2.15` image as one service with a SQLite database on a persistent volume, and generates the master key that protects it. No inputs are needed.
 
 ## About Hosting GoModel
 
